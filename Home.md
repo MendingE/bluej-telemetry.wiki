@@ -51,14 +51,3 @@ Technologies:
 
 -----------------------------------------------------------------------------------------------
 
-[Requirements and Scope](https://github.com/MendingE/bluej-telemetry/wiki/Home/Requirements-and-Scope)
-
-[System Architecture](https://github.com/MendingE/bluej-telemetry/wiki/Home/System-Architecture)
-
-[Design Patterns and SOLID](https://github.com/MendingE/bluej-telemetry/wiki/Home/Design-Patterns-and-SOLID)
-
-[Implementation and Limitations](https://github.com/MendingE/bluej-telemetry/wiki/Home/Implementation-and-Limitations)
-
-[Testing and Quality Assurance]
-
-[Installation and User Guide]
