@@ -8,17 +8,21 @@ The extension registers BlueJ listeners during startup.
 
 The bluejAdapter handles events related to:
 
-Compilation
+-Compilation
 
-Class changes
+-Class changes
 
-Project/package activity
+-Project/package activity
 
-Method invocation completion
+-Method invocation completion
 
 The extension also polls open projects and editor information at one-second intervals.
 
+----------------------------------------
+
 Editor Activity and Idle Detection
+
+----------------------------------------
 
 Editor activity is detected by comparing the current editor text length with the previously recorded length.
 
@@ -28,7 +32,11 @@ If no detected editor change occurs for 60 seconds, an EDITOR_IDLE event is reco
 
 This approach provides an estimate of editing activity. It does not capture individual keystrokes or the exact content of every edit.
 
+----------------------------------------
+
 Compilation Tracking
+
+----------------------------------------
 
 The extension records:
 
@@ -44,7 +52,11 @@ When BlueJ provides an error message and line number through its compilation eve
 
 Some compilation failure callbacks may not provide detailed error information, so a general failure message is used in those cases.
 
+----------------------------------------
+
 Program Execution Tracking
+
+----------------------------------------
 
 The extension records successful method execution and detects when a method invocation ends with an exception.
 
@@ -66,7 +78,11 @@ Terminal output summaries cannot be included in the generated reports.
 
 This is an API limitation rather than an omitted implementation step. The project records execution events where the API provides callbacks, but it cannot capture the terminal's displayed output through the available extension interfaces.
 
+----------------------------------------
+
 Report Generation
+
+----------------------------------------
 
 The JSON report contains session metadata and the recorded telemetry events.
 
@@ -86,7 +102,11 @@ Compilation error breakdown
 
 Class creation timeline
 
+----------------------------------------
+
 Export Behaviour
+
+----------------------------------------
 
 The extension provides an Export Data Now option in its Telemetry menu.
 
