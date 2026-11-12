@@ -59,6 +59,6 @@ Technologies:
 
 [Implementation and Limitations](https://github.com/MendingE/bluej-telemetry/wiki/Home/Implementation-and-Limitations)
 
-[Testing and Quality Assurance](https://github.com/MendingE/bluej-telemetry/wiki/Home/Testing)
+[Testing and Quality Assurance]
 
-[Installation and User Guide](https://github.com/MendingE/bluej-telemetry/wiki/Home/Installation-and-User-Guide)
+[Installation and User Guide]
