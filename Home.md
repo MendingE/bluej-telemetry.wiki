@@ -1,6 +1,6 @@
 BlueJ Telemetry
 
-COMP3607 – Object-Oriented Programming II
+COMP3607 - Object-Oriented Programming II
 University of the West Indies, St. Augustine
 Group 12
 
@@ -10,7 +10,9 @@ BlueJ Telemetry is a Java extension for the BlueJ IDE that records and analyses 
 
 The extension collects events related to project and class activity, editor changes, compilation attempts, and program execution. It stores these events with timestamps and generates JSON telemetry data and PDF summary reports.
 
-Main Features
+
+
+Main Features:
 
 Tracks project and class creation, modification, and deletion events.
 
@@ -26,7 +28,9 @@ Exports telemetry data in JSON format.
 
 Generates PDF reports containing session statistics and coding progress information.
 
-Technologies
+
+
+Technologies:
 
 Java 21
 
@@ -43,6 +47,8 @@ OpenPDF
 Git and GitHub
 
 Wiki Navigation
+
+
 
 [Requirements and Scope](https://github.com/MendingE/bluej-telemetry/wiki/Home/Requirements-and-Scope)
 
