@@ -2,7 +2,11 @@ BlueJ Telemetry
 
 COMP3607 - Object-Oriented Programming II
 University of the West Indies, St. Augustine
-Group 12- Avidesh Sampath, Nirvala Ramnarine, Joshua Samai
+
+Group 12:
+-Avidesh Sampath 
+-Nirvala Ramnarine 
+-Joshua Samai
 
 
 
