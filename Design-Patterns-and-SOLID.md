@@ -1,4 +1,4 @@
-Design Patterns and SOLID Principles
+# Design Patterns and SOLID Principles
 
 ------------------------------------
 
@@ -6,7 +6,7 @@ The project uses three design patterns to improve separation of concerns, flexib
 
 ------------------------------------
 
-1. Observer Pattern
+**1. Observer Pattern**
 
 Main classes: eventManager, storeTelemetryData
 
@@ -26,7 +26,7 @@ Benefits:
 
 
 
-2. Strategy Pattern
+**2. Strategy Pattern**
 
 Main classes: fileFormatStrategy, JSONFormatStrategy, reportStrategyPDF, fileManager
 
@@ -48,7 +48,7 @@ Benefits:
 
 ------------------------------------
 
-3. Adapter Pattern
+**3. Adapter Pattern**
 
 Main class: bluejAdapter
 
@@ -76,8 +76,8 @@ Benefits:
 
 ------------------------------------
 
-SOLID Principles
-Single Responsibility Principle
+**SOLID Principles**
+**Single Responsibility Principle**
 
 Classes have distinct responsibilities. For example:
 
@@ -93,7 +93,7 @@ Classes have distinct responsibilities. For example:
 
     reportStrategyPDF generates PDF reports.
 
-Open/Closed Principle
+**Open/Closed Principle**
 
 The Strategy pattern allows additional export formats to be introduced by implementing fileFormatStrategy, without changing the existing export implementations.
 Liskov Substitution Principle
