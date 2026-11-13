@@ -2,9 +2,9 @@ BlueJ Telemetry
 
 COMP3607 - Object-Oriented Programming II
 University of the West Indies, St. Augustine
-Group 12
+Group 12- Avidesh Sampath, Nirvala Ramnarine, Joshua Samai
 
-Project Overview
+
 
 BlueJ Telemetry is a Java extension for the BlueJ IDE that records and analyses programming activity during student coding sessions.
 
