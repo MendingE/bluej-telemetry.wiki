@@ -310,7 +310,7 @@ The project separates responsibilities across different classes:
 
 eventManager.java
 
-``java
+```java
 public void notifyObservers(eventTelemetry event) {
     if (event == null)
         return;
