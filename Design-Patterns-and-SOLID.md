@@ -19,6 +19,50 @@ In this project, `eventManager` maintains a collection of registered observers. 
 - Reduces direct dependencies between event-producing components and storage components.
 - Makes event notification easier to test independently.
 
+The Observer pattern is implemented through the registration and notification of event observers. The eventManager maintains a list of observers that receive telemetry events whenever an event is recorded.
+
+Registering the observer — telemetryPlugin.java
+
+public telemetryPlugin(fileFormatStrategy jsonStrategy,
+        fileFormatStrategy pdfStrategy,
+        eventStore store) {
+    this.manage = new eventManager();
+    this.store = store;
+    this.jsonStrategy = jsonStrategy;
+    this.pdfStrategy = pdfStrategy;
+
+    manage.addObserver(store);
+}
+
+The telemetry plugin registers the event store as an observer when it is constructed. This allows the store to receive telemetry events without the event manager needing to know the details of how events are stored.
+
+Notifying observers — eventManager.java
+
+public void notifyObservers(eventTelemetry event) {
+    if (event == null)
+        return;
+
+    for (var observer : observers) {
+        observer.accept(event);
+    }
+}
+
+The event manager iterates through its registered observers and sends each one the new telemetry event using the accept() operation.
+
+Receiving and storing events — storeTelemetryData.java
+
+@Override
+public void accept(eventTelemetry event) {
+    if (event != null) {
+        savedEvents.add(event);
+    }
+}
+
+The storeTelemetryData class receives the notification and adds the event to its internal collection.
+
+How the pattern is applied: telemetryPlugin creates and records events, eventManager distributes notifications, and storeTelemetryData stores the received events. These responsibilities remain separate, allowing additional observers to be registered without changing the event manager's notification logic.
+
+
 ## 2. Strategy Pattern
 
 **Main classes:** `fileFormatStrategy`, `JSONFormatStrategy`, `reportStrategyPDF`, `fileManager`
