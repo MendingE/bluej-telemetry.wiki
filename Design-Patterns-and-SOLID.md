@@ -21,7 +21,7 @@ In this project, `eventManager` maintains a collection of registered observers. 
 
 ### How the Pattern Is Implemented
 
-**1. Registering the observer – `telemetryPlugin.java`**
+**1. Registering the observer- `telemetryPlugin.java`**
 
 The telemetry plugin registers the event store as an observer when it is constructed.
 
@@ -40,7 +40,7 @@ public telemetryPlugin(fileFormatStrategy jsonStrategy,
 
 This registration allows the event store to receive notifications without the event manager needing to know how the events are stored.
 
-**2. Notifying observers – `eventManager.java`**
+**2. Notifying observers- `eventManager.java`**
 
 ```java
 public void notifyObservers(eventTelemetry event) {
@@ -55,7 +55,7 @@ public void notifyObservers(eventTelemetry event) {
 
 The event manager iterates through its registered observers and sends each one the new telemetry event using the `accept()` method.
 
-**3. Receiving and storing events – `storeTelemetryData.java`**
+**3. Receiving and storing events- `storeTelemetryData.java`**
 
 ```java
 @Override
@@ -100,7 +100,7 @@ The `fileManager` uses a strategy object to generate the requested file without 
 
 ### How the Pattern Is Implemented
 
-**1. Defining the strategy interface – `fileFormatStrategy.java`**
+**1. Defining the strategy interface- `fileFormatStrategy.java`**
 
 ```java
 @FunctionalInterface
@@ -111,7 +111,7 @@ public interface fileFormatStrategy {
 
 The interface defines the `generateFile()` operation that all export strategies must implement. This ensures that different file formats can be used in a consistent way.
 
-**2. Implementing the JSON strategy – `JSONFormatStrategy.java`**
+**2. Implementing the JSON strategy- `JSONFormatStrategy.java`**
 
 ```java
 public class JSONFormatStrategy implements fileFormatStrategy {
@@ -146,7 +146,7 @@ public class JSONFormatStrategy implements fileFormatStrategy {
 
 The JSON strategy implements the interface and generates a JSON report containing session metadata and the collected telemetry events.
 
-**3. Implementing the PDF strategy – `reportStrategyPDF.java`**
+**3. Implementing the PDF strategy- `reportStrategyPDF.java`**
 
 ```java
 public class reportStrategyPDF implements fileFormatStrategy {
@@ -161,7 +161,7 @@ public class reportStrategyPDF implements fileFormatStrategy {
 
 The PDF strategy also implements `fileFormatStrategy`, but it handles the generation of PDF reports instead. It uses the telemetry events to produce a report containing session information and other statistics.
 
-**4. Using the selected strategy – `fileManager.java`**
+**4. Using the selected strategy- `fileManager.java`**
 
 ```java
 public class fileManager {
@@ -210,7 +210,7 @@ The `bluejAdapter` implements these BlueJ listener interfaces and translates the
 
 ### How the Pattern Is Implemented
 
-**1. Implementing the BlueJ listener interfaces – `bluejAdapter.java`**
+**1. Implementing the BlueJ listener interfaces- `bluejAdapter.java`**
 
 ```java
 public class bluejAdapter implements CompileListener,
@@ -228,7 +228,7 @@ public class bluejAdapter implements CompileListener,
 
 The `bluejAdapter` implements several listener interfaces provided by BlueJ. This allows it to receive callbacks when different activities occur within the BlueJ environment.
 
-**2. Translating BlueJ callbacks into telemetry events – `bluejAdapter.java`**
+**2. Translating BlueJ callbacks into telemetry events- `bluejAdapter.java`**
 
 ```java
 @Override
@@ -243,7 +243,7 @@ public void compileStarted(CompileEvent event) {
 
 When BlueJ reports that compilation has started, the adapter receives the callback and converts it into an internal telemetry event. The adapter does this by calling `recordEvent()` on the telemetry plugin.
 
-**3. Recording the internal event – `telemetryPlugin.java`**
+**3. Recording the internal event-`telemetryPlugin.java`**
 
 ```java
 public void recordEvent(eventTypes type, String details) {
@@ -254,7 +254,7 @@ public void recordEvent(eventTypes type, String details) {
 
 The telemetry plugin creates an `eventTelemetry` object and sends it to the event manager. The event manager then notifies its registered observers, allowing the event to be stored.
 
-### How the Pattern Works in the Project
+## How the Pattern Works in the Project
 
 The process follows three main steps:
 
@@ -262,8 +262,9 @@ The process follows three main steps:
 2. `bluejAdapter` receives the callback and converts it into an internal telemetry event.
 3. `telemetryPlugin` records the event and sends it through the internal event management system.
 
-The adapter therefore acts as the connection between BlueJ's external API and the telemetry system. This keeps the BlueJ-specific implementation separate from the rest of the project and makes the system easier to maintain.
----
+
+
+---------------------------------------------
 
 # SOLID Principles
 
