@@ -277,7 +277,7 @@ The process follows three main steps:
 3. `telemetryPlugin` records the event and sends it through the internal event management system.
 
 ### Class Diagram
-<img width="1200" height="745" alt="image" src="https://github.com/user-attachments/assets/54797324-6881-484f-ba04-121d41febb19" />
+<img width="1100" height="645" alt="image" src="https://github.com/user-attachments/assets/54797324-6881-484f-ba04-121d41febb19" />
 
 The class diagram illustrates how the Adapter pattern connects the BlueJ API to the internal telemetry system. The bluejAdapter implements four BlueJ listener interfaces: CompileListener, ClassListener, PackageListener and InvocationFinishedListener. It receives callbacks from BlueJ and translates them into internal telemetry events.
 
