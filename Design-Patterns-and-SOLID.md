@@ -189,30 +189,80 @@ The `telemetryPlugin` holds references to the JSON and PDF strategies. When the 
 This allows both report formats to follow the same interface while having different implementations. It also means the file manager does not need separate methods for generating each file type.
 
 Overall, the Strategy pattern helps keep the export functionality separate from the rest of the telemetry system and makes it easier to maintain.
-## 3. Adapter Pattern
 
-**Main class:** `bluejAdapter`
 
-The Adapter pattern allows components with different interfaces to work together.
+## Adapter Pattern
 
-In this project, `bluejAdapter` acts as the connection between BlueJ's event-listener API and the internal telemetry system.
+**Main classes:** `bluejAdapter`, `telemetryPlugin`, `bluejTelemetryExtension`
 
-It implements BlueJ listener interfaces, including:
+The Adapter pattern allows two components with different interfaces to work together. It acts as a bridge between an external system and the application's internal components by converting one interface into another that the application can use.
 
-- `CompileListener`
-- `ClassListener`
-- `PackageListener`
-- `InvocationFinishedListener`
+In this project, the Adapter pattern is used to connect the BlueJ API with the telemetry system. BlueJ provides listener interfaces that notify extensions when certain activities occur, such as compilation, class changes, package operations and method execution.
 
-When BlueJ invokes these listener callbacks, `bluejAdapter` translates the callbacks into internal telemetry events understood by `telemetryPlugin`.
+The `bluejAdapter` implements these BlueJ listener interfaces and translates the callbacks into telemetry events. It then passes this information to `telemetryPlugin`, which records the events using the internal telemetry system.
 
 **How it benefits the project:**
 
-- Separates BlueJ-specific integration from the internal telemetry logic.
-- Prevents the internal event-processing components from needing to handle BlueJ listener callbacks directly.
-- Makes the internal telemetry system easier to test independently of the BlueJ API.
-- Provides a clear boundary between the external API and the application's internal components.
+- Separates the BlueJ API from the internal telemetry system.
+- Allows BlueJ callbacks to be converted into a format the application can process.
+- Reduces direct dependencies between external BlueJ components and the telemetry classes.
+- Makes the internal telemetry system easier to test without relying on actual BlueJ interactions.
 
+### How the Pattern Is Implemented
+
+**1. Implementing the BlueJ listener interfaces – `bluejAdapter.java`**
+
+```java
+public class bluejAdapter implements CompileListener,
+        ClassListener,
+        PackageListener,
+        InvocationFinishedListener {
+
+    private final telemetryPlugin extension;
+
+    public bluejAdapter(telemetryPlugin e) {
+        this.extension = e;
+    }
+}
+```
+
+The `bluejAdapter` implements several listener interfaces provided by BlueJ. This allows it to receive callbacks when different activities occur within the BlueJ environment.
+
+**2. Translating BlueJ callbacks into telemetry events – `bluejAdapter.java`**
+
+```java
+@Override
+public void compileStarted(CompileEvent event) {
+    failureAlreadyReported = false;
+    extension.recordEvent(
+            eventTypes.COMPILATION_STARTED,
+            "Compilation has started"
+    );
+}
+```
+
+When BlueJ reports that compilation has started, the adapter receives the callback and converts it into an internal telemetry event. The adapter does this by calling `recordEvent()` on the telemetry plugin.
+
+**3. Recording the internal event – `telemetryPlugin.java`**
+
+```java
+public void recordEvent(eventTypes type, String details) {
+    eventTelemetry event = new eventTelemetry(type, details);
+    manage.notifyObservers(event);
+}
+```
+
+The telemetry plugin creates an `eventTelemetry` object and sends it to the event manager. The event manager then notifies its registered observers, allowing the event to be stored.
+
+### How the Pattern Works in the Project
+
+The process follows three main steps:
+
+1. BlueJ detects an activity and triggers one of its listener callbacks.
+2. `bluejAdapter` receives the callback and converts it into an internal telemetry event.
+3. `telemetryPlugin` records the event and sends it through the internal event management system.
+
+The adapter therefore acts as the connection between BlueJ's external API and the telemetry system. This keeps the BlueJ-specific implementation separate from the rest of the project and makes the system easier to maintain.
 ---
 
 # SOLID Principles
