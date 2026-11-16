@@ -268,7 +268,7 @@ public void recordEvent(eventTypes type, String details) {
 
 The telemetry plugin creates an `eventTelemetry` object and sends it to the event manager. The event manager then notifies its registered observers, allowing the event to be stored.
 
-## How the Pattern Works in the Project
+### How the Pattern Works in the Project
 
 The process follows three main steps:
 
@@ -276,6 +276,14 @@ The process follows three main steps:
 2. `bluejAdapter` receives the callback and converts it into an internal telemetry event.
 3. `telemetryPlugin` records the event and sends it through the internal event management system.
 
+### Class Diagram
+<img width="1200" height="745" alt="image" src="https://github.com/user-attachments/assets/54797324-6881-484f-ba04-121d41febb19" />
+
+The class diagram illustrates how the Adapter pattern connects the BlueJ API to the internal telemetry system. The bluejAdapter implements four BlueJ listener interfaces: CompileListener, ClassListener, PackageListener and InvocationFinishedListener. It receives callbacks from BlueJ and translates them into internal telemetry events.
+
+The adapter then forwards these events to telemetryPlugin through the recordEvent() method. The plugin creates an eventTelemetry object and passes it to eventManager, which distributes the event to registered observers.
+
+The bluejTelemetryExtension is responsible for connecting the adapter and telemetry plugin to the BlueJ extension environment. This design separates BlueJ-specific functionality from the internal telemetry system, making the application easier to maintain and extend.
 
 
 ---------------------------------------------
