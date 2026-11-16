@@ -22,7 +22,7 @@ In this project, `eventManager` maintains a collection of registered observers. 
 The Observer pattern is implemented through the registration and notification of event observers. The eventManager maintains a list of observers that receive telemetry events whenever an event is recorded.
 
 **Registering the observer - telemetryPlugin.java**
-
+```java
 public telemetryPlugin(fileFormatStrategy jsonStrategy,
         fileFormatStrategy pdfStrategy,
         eventStore store) {
@@ -33,7 +33,7 @@ public telemetryPlugin(fileFormatStrategy jsonStrategy,
 
     manage.addObserver(store);
 }
-
+```
 The telemetry plugin registers the event store as an observer when it is constructed. This allows the store to receive telemetry events without the event manager needing to know the details of how events are stored.
 
 **Notifying observers- eventManager.java**
@@ -50,7 +50,7 @@ public void notifyObservers(eventTelemetry event) {
 
 The event manager iterates through its registered observers and sends each one the new telemetry event using the accept() operation.
 
-Receiving and storing events — storeTelemetryData.java
+**Receiving and storing events- storeTelemetryData.java**
 
 ```java
 @Override
