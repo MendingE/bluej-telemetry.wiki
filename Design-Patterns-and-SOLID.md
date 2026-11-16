@@ -3,7 +3,7 @@
 The project uses three design patterns: Observer, Strategy and Adapter. These patterns improve separation of concerns, reduce coupling between components, and make the telemetry system easier to extend and maintain.
 
 ## Overall Class Diagram
-<img width="2884" height="707" alt="Untitled" src="https://github.com/user-attachments/assets/6937af4b-c65f-4dd2-8126-bfdde24e6a65" />
+<img width="2884" height="637" alt="Untitled" src="https://github.com/user-attachments/assets/6937af4b-c65f-4dd2-8126-bfdde24e6a65" />
 
 The overall class diagram illustrates the structure and architecture of the BlueJ Telemetry Plugin. It shows the main classes, interfaces, attributes, methods, and relationships between components. The diagram highlights how the Observer, Strategy, and Adapter design patterns are incorporated into the system, as well as how the plugin interacts with BlueJ's API to collect and manage telemetry events and generate reports.
 
