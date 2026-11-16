@@ -309,6 +309,7 @@ The project separates responsibilities across different classes:
 - `reportStrategyPDF` generates PDF reports.
 
 eventManager.java
+
 ``java
 public void notifyObservers(eventTelemetry event) {
     if (event == null)
@@ -321,6 +322,7 @@ public void notifyObservers(eventTelemetry event) {
 ```
 
 storeTelemetryData.java
+
 ```java
 @Override
 public void accept(eventTelemetry event) {
