@@ -1,109 +1,116 @@
 # Design Patterns and SOLID Principles
 
-------------------------------------
+The project uses three design patterns: Observer, Strategy and Adapter. These patterns improve separation of concerns, reduce coupling between components, and make the telemetry system easier to extend and maintain.
 
-The project uses three design patterns to improve separation of concerns, flexibility, and maintainability.
+## 1. Observer Pattern
 
-------------------------------------
+**Main classes:** `eventManager`, `storeTelemetryData`, `eventTelemetry`
 
-**1. Observer Pattern**
+The Observer pattern allows one component to notify other components when an event occurs, without needing to know the internal details of those components.
 
-Main classes: eventManager, storeTelemetryData
+In this project, `eventManager` maintains a collection of registered observers. When a telemetry event is recorded, the event manager notifies the registered observers by passing them the event.
 
-The Observer pattern allows objects to receive notifications when an event occurs.
+`storeTelemetryData` acts as an observer. It receives the telemetry events and stores them for later reporting and exporting.
 
-In this project, eventManager maintains a list of observers. When a telemetry event is recorded, it notifies each registered observer.
+**How it benefits the project:**
 
-storeTelemetryData acts as an observer and receives events for storage.
+- Separates event generation from event storage.
+- Allows additional observers to be registered without significantly changing the event manager.
+- Reduces direct dependencies between event-producing components and storage components.
+- Makes event notification easier to test independently.
 
-Benefits:
+## 2. Strategy Pattern
 
-    Separates event generation from event storage.
+**Main classes:** `fileFormatStrategy`, `JSONFormatStrategy`, `reportStrategyPDF`, `fileManager`
 
-    Allows additional observers to be registered.
+The Strategy pattern allows different algorithms to be used through a common interface.
 
-    Reduces direct dependencies between components.
+In this project, `fileFormatStrategy` defines the `generateFile()` operation. Both `JSONFormatStrategy` and `reportStrategyPDF` implement this interface, providing their own file-generation behaviour.
 
+`fileManager` uses the common interface to delegate file generation to the selected strategy. This means the file manager does not need to contain the specific logic for generating JSON or PDF files.
 
+**How it benefits the project:**
 
-**2. Strategy Pattern**
+- Supports multiple export formats through a common interface.
+- Allows new export formats to be introduced by implementing `fileFormatStrategy`.
+- Keeps file-generation logic separate from the component requesting the export.
+- Reduces the need to modify existing file-management code when adding another format.
 
-Main classes: fileFormatStrategy, JSONFormatStrategy, reportStrategyPDF, fileManager
+## 3. Adapter Pattern
 
-The Strategy pattern allows different export algorithms to be used through a common interface.
+**Main class:** `bluejAdapter`
 
-fileFormatStrategy defines the generateFile() operation.
+The Adapter pattern allows components with different interfaces to work together.
 
-The JSON and PDF classes implement this interface with their own export behaviour.
+In this project, `bluejAdapter` acts as the connection between BlueJ's event-listener API and the internal telemetry system.
 
-fileManager accepts a strategy and delegates the file generation operation to it.
+It implements BlueJ listener interfaces, including:
 
-Benefits:
+- `CompileListener`
+- `ClassListener`
+- `PackageListener`
+- `InvocationFinishedListener`
 
-    Supports different export formats through a common interface.
+When BlueJ invokes these listener callbacks, `bluejAdapter` translates the callbacks into internal telemetry events understood by `telemetryPlugin`.
 
-    Makes it easier to introduce additional export formats.
+**How it benefits the project:**
 
-    Separates file generation logic from the component that requests an export.
+- Separates BlueJ-specific integration from the internal telemetry logic.
+- Prevents the internal event-processing components from needing to handle BlueJ listener callbacks directly.
+- Makes the internal telemetry system easier to test independently of the BlueJ API.
+- Provides a clear boundary between the external API and the application's internal components.
 
-------------------------------------
+---
 
-**3. Adapter Pattern**
+# SOLID Principles
 
-Main class: bluejAdapter
+## Single Responsibility Principle (SRP)
 
-The Adapter pattern allows the project to work with BlueJ's event-listener interfaces without making the internal telemetry system depend directly on BlueJ event objects.
+The Single Responsibility Principle states that a class should have one main responsibility.
 
-bluejAdapter implements BlueJ listener interfaces, including:
+The project separates responsibilities across different classes:
 
-    CompileListener
+- `eventTelemetry` represents an individual telemetry event.
+- `eventManager` handles event notification.
+- `storeTelemetryData` handles event storage.
+- `ReportAggregator` calculates report statistics.
+- `JSONFormatStrategy` generates JSON reports.
+- `reportStrategyPDF` generates PDF reports.
 
-    ClassListener
+This separation makes the code easier to understand, test and maintain. Changes to report calculations, for example, can be made in `ReportAggregator` without placing those calculations inside the event manager.
 
-    PackageListener
+## Open/Closed Principle (OCP)
 
-    InvocationFinishedListener
+The Open/Closed Principle states that software components should be open for extension but closed for modification.
 
-It translates callbacks from these interfaces into internal telemetry events that are understood by telemetryPlugin.
+The Strategy pattern demonstrates this principle in the export system. New export formats can be added by implementing `fileFormatStrategy`, without requiring the existing JSON and PDF implementations to be rewritten.
 
-Benefits:
+This allows the export functionality to grow while keeping the existing implementations relatively stable.
 
-    Separates BlueJ-specific integration from internal event processing.
+## Liskov Substitution Principle (LSP)
 
-    Makes the internal telemetry system easier to test independently.
+The Liskov Substitution Principle states that objects of a class should be replaceable with objects of its subtype without breaking the behaviour expected by the application.
 
-    Provides a clear boundary between the external API and the application.
+Both `JSONFormatStrategy` and `reportStrategyPDF` implement the `fileFormatStrategy` interface. Therefore, either implementation can be supplied to `fileManager` through that interface, while the file manager continues to use the common `generateFile()` operation.
 
-------------------------------------
+This allows the export strategies to be substituted without requiring the file manager to depend on their individual implementations.
 
-**SOLID Principles**
-**Single Responsibility Principle**
+## Interface Segregation Principle (ISP)
 
-Classes have distinct responsibilities. For example:
+The Interface Segregation Principle states that classes should not be forced to depend on operations they do not need.
 
-    eventTelemetry represents telemetry events.
+The project uses focused interfaces such as `eventStore` and `fileFormatStrategy`. These interfaces define the operations required by their respective components instead of combining unrelated responsibilities into one large interface.
 
-    eventManager handles event notification.
+For example, `fileFormatStrategy` provides the common file-generation operation required by the export system.
 
-    storeTelemetryData stores events.
+This keeps interfaces focused and makes it easier to introduce alternative implementations.
 
-    ReportAggregator calculates report statistics.
+## Dependency Inversion Principle (DIP)
 
-    JSONFormatStrategy generates JSON files.
+The Dependency Inversion Principle states that high-level components should depend on abstractions rather than directly depending on low-level implementations.
 
-    reportStrategyPDF generates PDF reports.
+The export system demonstrates this principle through `fileManager`, which uses the `fileFormatStrategy` interface rather than depending directly on `JSONFormatStrategy` or `reportStrategyPDF`.
 
-**Open/Closed Principle**
+As a result, the file manager can work with different export implementations through the same abstraction.
 
-The Strategy pattern allows additional export formats to be introduced by implementing fileFormatStrategy, without changing the existing export implementations.
-Liskov Substitution Principle
-
-Both JSON and PDF export strategies implement the same fileFormatStrategy contract and can be supplied to fileManager.
-Interface Segregation Principle
-
-The project uses focused interfaces such as eventStore and fileFormatStrategy to define the operations required by their respective components.
-Dependency Inversion Principle
-
-Higher-level components use abstractions such as eventStore and fileFormatStrategy rather than depending exclusively on concrete storage and export implementations.
-
-For example, telemetryPlugin accepts these abstractions through its constructor, allowing alternative implementations to be supplied.
+This reduces coupling and makes the export system easier to extend and test.
