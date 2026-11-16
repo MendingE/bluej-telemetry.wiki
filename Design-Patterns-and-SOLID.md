@@ -83,6 +83,9 @@ This separation makes the telemetry system easier to maintain, test, and extend 
 <img width="1020" height="647" alt="image" src="https://github.com/user-attachments/assets/4afd83e8-ac0a-4026-b53d-e557b7edb8bf" />
 
 
+The class diagram illustrates how the Observer pattern is implemented in the telemetry system. The eventManager acts as the subject, maintaining a list of observers and notifying them when a telemetry event occurs. The storeTelemetryData class implements the eventStore interface, allowing it to receive and store events through the accept() method. The telemetryPlugin creates telemetry events and registers the storage component with the event manager.
+
+
 
 ## Strategy Pattern
 
