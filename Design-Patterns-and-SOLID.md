@@ -198,7 +198,7 @@ This allows both report formats to follow the same interface while having differ
 Overall, the Strategy pattern helps keep the export functionality separate from the rest of the telemetry system and makes it easier to maintain.
 
 ### Class Diagram
-<img width="1300" height="821" alt="image" src="https://github.com/user-attachments/assets/c31a891b-2286-40a8-9249-fbe331e922f2" />
+<img width="1100" height="621" alt="image" src="https://github.com/user-attachments/assets/c31a891b-2286-40a8-9249-fbe331e922f2" />
 
 The class diagram illustrates how the Strategy pattern allows the telemetry system to generate reports in different formats. The fileFormatStrategy interface defines a common generateFile() method, which is implemented by JSONFormatStrategy and reportStrategyPDF. The fileManager uses the interface to execute the selected file generation strategy, allowing different formats to be used without changing the file manager itself.
 
