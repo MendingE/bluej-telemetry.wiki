@@ -80,7 +80,7 @@ The `eventStore` interface extends `Consumer<eventTelemetry>`, allowing the even
 
 This separation makes the telemetry system easier to maintain, test, and extend with additional observers.
 
-<img width="1250" height="777" alt="image" src="https://github.com/user-attachments/assets/4afd83e8-ac0a-4026-b53d-e557b7edb8bf" />
+<img width="1020" height="677" alt="image" src="https://github.com/user-attachments/assets/4afd83e8-ac0a-4026-b53d-e557b7edb8bf" />
 
 
 
