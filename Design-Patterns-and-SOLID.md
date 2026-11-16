@@ -2,26 +2,29 @@
 
 The project uses three design patterns: Observer, Strategy and Adapter. These patterns improve separation of concerns, reduce coupling between components, and make the telemetry system easier to extend and maintain.
 
-## 1. Observer Pattern
+## Observer Pattern
 
-**Main classes:** `eventManager`, `storeTelemetryData`, `eventTelemetry`
+**Main classes:** `eventManager`, `storeTelemetryData`, `eventTelemetry`, `telemetryPlugin`
 
 The Observer pattern allows one component to notify other components when an event occurs, without needing to know the internal details of those components.
 
-In this project, `eventManager` maintains a collection of registered observers. When a telemetry event is recorded, the event manager notifies the registered observers by passing them the event.
+In this project, `eventManager` maintains a collection of registered observers. When a telemetry event is recorded, the event manager notifies each registered observer by passing it the event.
 
-`storeTelemetryData` acts as an observer. It receives the telemetry events and stores them for later reporting and exporting.
+`storeTelemetryData` acts as an observer. It receives telemetry events through its `accept()` method and stores them for later reporting and exporting.
 
 **How it benefits the project:**
 
 - Separates event generation from event storage.
-- Allows additional observers to be registered without significantly changing the event manager.
+- Allows additional observers to be registered without changing the event manager's notification logic.
 - Reduces direct dependencies between event-producing components and storage components.
 - Makes event notification easier to test independently.
 
-The Observer pattern is implemented through the registration and notification of event observers. The eventManager maintains a list of observers that receive telemetry events whenever an event is recorded.
+### How the Pattern Is Implemented
 
-**Registering the observer - telemetryPlugin.java**
+**1. Registering the observer – `telemetryPlugin.java`**
+
+The telemetry plugin registers the event store as an observer when it is constructed.
+
 ```java
 public telemetryPlugin(fileFormatStrategy jsonStrategy,
         fileFormatStrategy pdfStrategy,
@@ -34,10 +37,12 @@ public telemetryPlugin(fileFormatStrategy jsonStrategy,
     manage.addObserver(store);
 }
 ```
-The telemetry plugin registers the event store as an observer when it is constructed. This allows the store to receive telemetry events without the event manager needing to know the details of how events are stored.
 
-**Notifying observers- eventManager.java**
-```
+This registration allows the event store to receive notifications without the event manager needing to know how the events are stored.
+
+**2. Notifying observers – `eventManager.java`**
+
+```java
 public void notifyObservers(eventTelemetry event) {
     if (event == null)
         return;
@@ -48,9 +53,9 @@ public void notifyObservers(eventTelemetry event) {
 }
 ```
 
-The event manager iterates through its registered observers and sends each one the new telemetry event using the accept() operation.
+The event manager iterates through its registered observers and sends each one the new telemetry event using the `accept()` method.
 
-**Receiving and storing events- storeTelemetryData.java**
+**3. Receiving and storing events – `storeTelemetryData.java`**
 
 ```java
 @Override
@@ -61,11 +66,19 @@ public void accept(eventTelemetry event) {
 }
 ```
 
-The storeTelemetryData class receives the notification and adds the event to its internal collection.
+The `storeTelemetryData` class receives the notification and adds the event to its internal collection.
 
-How the pattern is applied: telemetryPlugin creates and records events, eventManager distributes notifications, and storeTelemetryData stores the received events. These responsibilities remain separate, allowing additional observers to be registered without changing the event manager's notification logic.
+### How the Pattern Works in the Project
 
+The process follows three main steps:
 
+1. `telemetryPlugin` creates and records telemetry events.
+2. `eventManager` distributes the events to registered observers.
+3. `storeTelemetryData` receives and stores the events.
+
+The `eventStore` interface extends `Consumer<eventTelemetry>`, allowing the event manager to communicate with observers through a common abstraction rather than depending directly on `storeTelemetryData`.
+
+This separation makes the telemetry system easier to maintain, test, and extend with additional observers.
 ## 2. Strategy Pattern
 
 **Main classes:** `fileFormatStrategy`, `JSONFormatStrategy`, `reportStrategyPDF`, `fileManager`
