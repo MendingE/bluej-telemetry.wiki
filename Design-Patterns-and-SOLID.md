@@ -79,23 +79,116 @@ The process follows three main steps:
 The `eventStore` interface extends `Consumer<eventTelemetry>`, allowing the event manager to communicate with observers through a common abstraction rather than depending directly on `storeTelemetryData`.
 
 This separation makes the telemetry system easier to maintain, test, and extend with additional observers.
-## 2. Strategy Pattern
 
-**Main classes:** `fileFormatStrategy`, `JSONFormatStrategy`, `reportStrategyPDF`, `fileManager`
 
-The Strategy pattern allows different algorithms to be used through a common interface.
+## Strategy Pattern
 
-In this project, `fileFormatStrategy` defines the `generateFile()` operation. Both `JSONFormatStrategy` and `reportStrategyPDF` implement this interface, providing their own file-generation behaviour.
+**Main classes:** `fileFormatStrategy`, `JSONFormatStrategy`, `reportStrategyPDF`, `fileManager`, `telemetryPlugin`
 
-`fileManager` uses the common interface to delegate file generation to the selected strategy. This means the file manager does not need to contain the specific logic for generating JSON or PDF files.
+The Strategy pattern allows different algorithms or behaviours to be used through a common interface. This makes it possible to change how a task is performed without having to change the code that uses it.
+
+In this project, the Strategy pattern is used when exporting telemetry data into different file formats. The `fileFormatStrategy` interface defines a common `generateFile()` method. Both `JSONFormatStrategy` and `reportStrategyPDF` implement this interface, but each class handles the generation of its own report format.
+
+The `fileManager` uses a strategy object to generate the requested file without needing to know the specific details of how the JSON or PDF file is created.
 
 **How it benefits the project:**
 
-- Supports multiple export formats through a common interface.
-- Allows new export formats to be introduced by implementing `fileFormatStrategy`.
-- Keeps file-generation logic separate from the component requesting the export.
-- Reduces the need to modify existing file-management code when adding another format.
+- Separates file generation logic from the file manager.
+- Allows different export formats to use the same interface.
+- Makes the export process easier to maintain and test.
+- Allows new strategies to be introduced without changing the file manager's implementation.
 
+### How the Pattern Is Implemented
+
+**1. Defining the strategy interface – `fileFormatStrategy.java`**
+
+```java
+@FunctionalInterface
+public interface fileFormatStrategy {
+    void generateFile(List<eventTelemetry> events, String filePath);
+}
+```
+
+The interface defines the `generateFile()` operation that all export strategies must implement. This ensures that different file formats can be used in a consistent way.
+
+**2. Implementing the JSON strategy – `JSONFormatStrategy.java`**
+
+```java
+public class JSONFormatStrategy implements fileFormatStrategy {
+
+    @Override
+    public void generateFile(List<eventTelemetry> events, String filePath) {
+        ObjectMapper mapper = new ObjectMapper();
+
+        try {
+            ReportAggregator agg = new ReportAggregator(events);
+
+            ObjectNode root = mapper.createObjectNode();
+            ObjectNode metadata = mapper.createObjectNode();
+
+            metadata.put("totalSessionDurationSec",
+                    agg.calculateTotalSessionTimeMs() / 1000);
+
+            metadata.put("totalActiveTimeSec",
+                    agg.calculateActiveTimeMs() / 1000);
+
+            root.set("sessionMetadata", metadata);
+            root.set("events", mapper.valueToTree(events));
+
+            mapper.writerWithDefaultPrettyPrinter()
+                    .writeValue(new File(filePath), root);
+        } catch (Exception e) {
+            System.out.println("Error saving JSON: " + e.getMessage());
+        }
+    }
+}
+```
+
+The JSON strategy implements the interface and generates a JSON report containing session metadata and the collected telemetry events.
+
+**3. Implementing the PDF strategy – `reportStrategyPDF.java`**
+
+```java
+public class reportStrategyPDF implements fileFormatStrategy {
+
+    @Override
+    public void generateFile(List<eventTelemetry> events, String filePath) {
+        // Creates and generates the PDF report.
+        // Uses ReportAggregator to calculate session statistics.
+    }
+}
+```
+
+The PDF strategy also implements `fileFormatStrategy`, but it handles the generation of PDF reports instead. It uses the telemetry events to produce a report containing session information and other statistics.
+
+**4. Using the selected strategy – `fileManager.java`**
+
+```java
+public class fileManager {
+    private final fileFormatStrategy strategy;
+
+    public fileManager(fileFormatStrategy strategy) {
+        if (strategy == null)
+            throw new IllegalArgumentException("strategy cannot be null");
+
+        this.strategy = strategy;
+    }
+
+    public void save(List<eventTelemetry> events, String filePath) {
+        strategy.generateFile(events, filePath);
+    }
+}
+```
+
+The file manager receives a strategy through its constructor and calls its `generateFile()` method when saving the report. It does not need to know whether the strategy generates a JSON or PDF file.
+
+### How the Pattern Works in the Project
+
+The `telemetryPlugin` holds references to the JSON and PDF strategies. When the user exports telemetry data, it retrieves the stored events and passes them to the file manager using the appropriate strategy.
+
+This allows both report formats to follow the same interface while having different implementations. It also means the file manager does not need separate methods for generating each file type.
+
+Overall, the Strategy pattern helps keep the export functionality separate from the rest of the telemetry system and makes it easier to maintain.
 ## 3. Adapter Pattern
 
 **Main class:** `bluejAdapter`
