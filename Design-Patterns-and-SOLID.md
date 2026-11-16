@@ -331,7 +331,8 @@ public void accept(eventTelemetry event) {
     }
 }
 ```
-This separation makes the code easier to understand, test and maintain. Changes to report calculations, for example, can be made in `ReportAggregator` without placing those calculations inside the event manager.
+The Single Responsibility Principle is demonstrated through the separation of event notification and event storage. The eventManager is responsible for notifying registered observers when a telemetry event occurs, while storeTelemetryData is responsible for receiving and storing those events. This separation ensures that each class has a distinct responsibility.
+
 
 ## Open/Closed Principle (OCP)
 
@@ -340,6 +341,32 @@ The Open/Closed Principle states that software components should be open for ext
 The Strategy pattern demonstrates this principle in the export system. New export formats can be added by implementing `fileFormatStrategy`, without requiring the existing JSON and PDF implementations to be rewritten.
 
 This allows the export functionality to grow while keeping the existing implementations relatively stable.
+
+fileFormatStrategy.java
+```java
+@FunctionalInterface
+public interface fileFormatStrategy {
+    void generateFile(List<eventTelemetry> events, String filePath);
+}
+```
+
+fileManager.java
+```java
+private final fileFormatStrategy strategy;
+
+public fileManager(fileFormatStrategy strategy) {
+    if (strategy == null)
+        throw new IllegalArgumentException("strategy cannot be null");
+
+    this.strategy = strategy;
+}
+
+public void save(List<eventTelemetry> events, String filePath) {
+    strategy.generateFile(events, filePath);
+}
+```
+
+The Open/Closed Principle is demonstrated through the use of the fileFormatStrategy interface. New file formats can be introduced by implementing this interface without modifying the existing fileManager class. For example, JSON and PDF exporting are implemented as separate strategies, allowing the system to support additional formats through extension.
 
 ## Liskov Substitution Principle (LSP)
 
