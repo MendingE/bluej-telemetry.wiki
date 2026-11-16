@@ -308,6 +308,27 @@ The project separates responsibilities across different classes:
 - `JSONFormatStrategy` generates JSON reports.
 - `reportStrategyPDF` generates PDF reports.
 
+eventManager.java
+``java
+public void notifyObservers(eventTelemetry event) {
+    if (event == null)
+        return;
+
+    for (var observer : observers) {
+        observer.accept(event);
+    }
+}
+```
+
+storeTelemetryData.java
+```java
+@Override
+public void accept(eventTelemetry event) {
+    if (event != null) {
+        savedEvents.add(event);
+    }
+}
+```
 This separation makes the code easier to understand, test and maintain. Changes to report calculations, for example, can be made in `ReportAggregator` without placing those calculations inside the event manager.
 
 ## Open/Closed Principle (OCP)
