@@ -153,8 +153,7 @@ public class reportStrategyPDF implements fileFormatStrategy {
 
     @Override
     public void generateFile(List<eventTelemetry> events, String filePath) {
-        // Creates and generates the PDF report.
-        // Uses ReportAggregator to calculate session statistics.
+        
     }
 }
 ```
