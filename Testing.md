@@ -22,29 +22,28 @@ The test classes include:
 | ReportAggregatorTest | Report statistics and aggregation |
 | storeTelemetryDataTest | Telemetry event storage |
 | telemetryPluginTest | Main telemetry plugin behaviour |
-
-<img width="352" height="195" alt="image" src="https://github.com/user-attachments/assets/a7588f9a-fa63-4f94-a8eb-d7d65982ae09" />
+<img width="340" height="305" alt="image" src="https://github.com/user-attachments/assets/5b0169a6-6cac-4988-b619-2b510e6ce14b" />
 
 ## Latest Verified Test Run
 
 During the project build on November 11, 2026, the following results were obtained:
 
-- Tests run: 23
+- Tests run: 76
 - Failures: 0
 - Errors: 0
 - Skipped: 0
 
 The Maven build completed successfully using JDK 21.
 
-<img width="1287" height="638" alt="image" src="https://github.com/user-attachments/assets/d30efeee-7a5d-47a3-946d-8f6b2c7abf08" />
+<img width="776" height="232" alt="image" src="https://github.com/user-attachments/assets/c0a9b650-4bbc-4a86-a6ce-928225980ab6" />
 
 ## Code Coverage
 
 The project includes JaCoCo to generate test coverage reports. The presence of the coverage tool does not by itself establish that a particular coverage percentage has been achieved.
 
-[INSERT SCREENSHOT: JaCoCo code coverage summary]
+<img width="1375" height="502" alt="image" src="https://github.com/user-attachments/assets/03c56281-a2bf-4078-bde1-0e13eed0852f" />
 
-[INSERT SCREENSHOT: JaCoCo coverage breakdown showing covered and uncovered classes or lines]
+
 
 ## Running the Tests
 
