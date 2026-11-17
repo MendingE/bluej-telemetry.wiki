@@ -1,6 +1,6 @@
 # BlueJ Telemetry
 
-**COMP3607 – Object-Oriented Programming II**  
+**COMP3607- Object-Oriented Programming II**  
 University of the West Indies, St. Augustine
 
 **Group 12**
@@ -35,7 +35,7 @@ The project focuses on collecting programming activity within the BlueJ IDE, sto
 - Generates PDF reports containing session statistics and coding progress information.
 
 ## Technologies Used
-
+```
 - Java 21
 - BlueJ Extension API 6.0.1
 - Apache Maven
@@ -43,7 +43,7 @@ The project focuses on collecting programming activity within the BlueJ IDE, sto
 - Jackson
 - OpenPDF
 - Git and GitHub
-
+```
 ## Team Members and Responsibilities
 
 - **Avidesh Sampath:** Code Implementation, Documentation
