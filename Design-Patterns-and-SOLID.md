@@ -308,7 +308,7 @@ The project separates responsibilities across different classes:
 - `JSONFormatStrategy` generates JSON reports.
 - `reportStrategyPDF` generates PDF reports.
 
-eventManager.java
+`eventManager.java`
 
 ```java
 public void notifyObservers(eventTelemetry event) {
@@ -321,7 +321,7 @@ public void notifyObservers(eventTelemetry event) {
 }
 ```
 
-storeTelemetryData.java
+`storeTelemetryData.java`
 
 ```java
 @Override
@@ -342,7 +342,7 @@ The Strategy pattern demonstrates this principle in the export system. New expor
 
 This allows the export functionality to grow while keeping the existing implementations relatively stable.
 
-fileFormatStrategy.java
+`fileFormatStrategy.java`
 ```java
 @FunctionalInterface
 public interface fileFormatStrategy {
@@ -350,7 +350,7 @@ public interface fileFormatStrategy {
 }
 ```
 
-fileManager.java
+`fileManager.java`
 ```java
 private final fileFormatStrategy strategy;
 
@@ -376,7 +376,7 @@ Both `JSONFormatStrategy` and `reportStrategyPDF` implement the `fileFormatStrat
 
 This allows the export strategies to be substituted without requiring the file manager to depend on their individual implementations.
 
-JSONFormatStrategy.java
+`JSONFormatStrategy.java`
 ```java
 public class JSONFormatStrategy implements fileFormatStrategy {
 
@@ -387,7 +387,7 @@ public class JSONFormatStrategy implements fileFormatStrategy {
 }
 ```
 
-reportStrategyPDF.java
+`reportStrategyPDF.java`
 ```java
 public class reportStrategyPDF implements fileFormatStrategy {
 
@@ -409,7 +409,7 @@ For example, `fileFormatStrategy` provides the common file-generation operation 
 
 This keeps interfaces focused and makes it easier to introduce alternative implementations.
 
-eventStore.java
+`eventStore.java`
 ```
 public interface eventStore extends Consumer<eventTelemetry> {
     List<eventTelemetry> getAllEvents();
@@ -418,7 +418,7 @@ public interface eventStore extends Consumer<eventTelemetry> {
 }
 ```
 
-fileFormatStrategy.java
+`fileFormatStrategy.java`
 ```java
 @FunctionalInterface
 public interface fileFormatStrategy {
@@ -438,7 +438,7 @@ As a result, the file manager can work with different export implementations thr
 
 This reduces coupling and makes the export system easier to extend and test.
 
-telemetryPlugin constructor.java
+`telemetryPlugin.java`
 ```java
 public telemetryPlugin(fileFormatStrategy jsonStrategy,
         fileFormatStrategy pdfStrategy,
