@@ -376,6 +376,29 @@ Both `JSONFormatStrategy` and `reportStrategyPDF` implement the `fileFormatStrat
 
 This allows the export strategies to be substituted without requiring the file manager to depend on their individual implementations.
 
+JSONFormatStrategy.java
+```java
+public class JSONFormatStrategy implements fileFormatStrategy {
+
+    @Override
+    public void generateFile(List<eventTelemetry> events, String filePath) {
+        // JSON report generation implementation
+    }
+}
+```
+
+reportStrategyPDF.java
+```java
+public class reportStrategyPDF implements fileFormatStrategy {
+
+    @Override
+    public void generateFile(List<eventTelemetry> events, String filePath) {
+        // PDF report generation implementation
+    }
+}
+```
+The Liskov Substitution Principle is demonstrated through the different implementations of fileFormatStrategy. Both JSONFormatStrategy and reportStrategyPDF implement the same interface and can be used wherever a fileFormatStrategy object is expected. This allows the system to switch between file-generation strategies without changing the behaviour expected by the fileManager.
+
 ## Interface Segregation Principle (ISP)
 
 The Interface Segregation Principle states that classes should not be forced to depend on operations they do not need.
@@ -386,6 +409,25 @@ For example, `fileFormatStrategy` provides the common file-generation operation 
 
 This keeps interfaces focused and makes it easier to introduce alternative implementations.
 
+eventStore.java
+```
+public interface eventStore extends Consumer<eventTelemetry> {
+    List<eventTelemetry> getAllEvents();
+
+    void clear();
+}
+```
+
+fileFormatStrategy.java
+```java
+@FunctionalInterface
+public interface fileFormatStrategy {
+    void generateFile(List<eventTelemetry> events, String filePath);
+}
+```
+
+The Interface Segregation Principle is demonstrated through the use of focused interfaces. The eventStore interface defines operations related to receiving, retrieving and clearing telemetry events, while fileFormatStrategy provides a separate interface for generating export files. This separation prevents unrelated responsibilities from being combined into one large interface.
+
 ## Dependency Inversion Principle (DIP)
 
 The Dependency Inversion Principle states that high-level components should depend on abstractions rather than directly depending on low-level implementations.
@@ -395,3 +437,20 @@ The export system demonstrates this principle through `fileManager`, which uses 
 As a result, the file manager can work with different export implementations through the same abstraction.
 
 This reduces coupling and makes the export system easier to extend and test.
+
+telemetryPlugin constructor.java
+```java
+public telemetryPlugin(fileFormatStrategy jsonStrategy,
+        fileFormatStrategy pdfStrategy,
+        eventStore store) {
+
+    this.manage = new eventManager();
+    this.store = store;
+    this.jsonStrategy = jsonStrategy;
+    this.pdfStrategy = pdfStrategy;
+
+    manage.addObserver(store);
+}
+```
+
+The Dependency Inversion Principle is demonstrated through constructor dependency injection in telemetryPlugin. Instead of depending directly on specific implementations, the plugin receives objects through the fileFormatStrategy and eventStore interfaces. This allows different implementations to be supplied without modifying the internal logic of the plugin, reducing coupling and improving flexibility.
