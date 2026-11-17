@@ -271,7 +271,6 @@ Overall, the Strategy pattern helps keep the export functionality separate from 
 
 The class diagram illustrates how the Strategy pattern allows the telemetry system to generate reports in different formats. The fileFormatStrategy interface defines a common generateFile() method, which is implemented by JSONFormatStrategy and reportStrategyPDF. The fileManager uses the interface to execute the selected file generation strategy, allowing different formats to be used without changing the file manager itself.
 
-The class diagram illustrates how the Strategy pattern allows the telemetry system to generate reports in different formats. The fileFormatStrategy interface defines a common generateFile() method, which is implemented by JSONFormatStrategy and reportStrategyPDF. The fileManager uses the interface to execute the selected file generation strategy, allowing different formats to be used without changing the file manager itself.
 
 
 ## Adapter Pattern
@@ -549,7 +548,7 @@ public class reportStrategyPDF implements fileFormatStrategy {
     }
 }
 ```
-The Liskov Substitution Principle is demonstrated through the different implementations of fileFormatStrategy. Both JSONFormatStrategy and reportStrategyPDF implement the same interface and can be used wherever a fileFormatStrategy object is expected. This allows the system to switch between file-generation strategies without changing the behaviour expected by the fileManager.
+The Liskov Substitution Principle is demonstrated through the different implementations of `fileFormatStrategy`. Both `JSONFormatStrategy` and `reportStrategyPDF` implement the same interface and provide their own implementation of `generateFile()`. Either strategy can be supplied to `fileManager`, which can execute the file-generation operation without needing to know which implementation it is using. This allows the export strategies to be substituted while maintaining the expected behaviour of the file manager.
 
 ## Interface Segregation Principle (ISP)
 
